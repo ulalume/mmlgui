@@ -1,0 +1,33 @@
+name: macOS arm64
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: install-deps
+        run: |
+          brew install cmake pkg-config glfw
+      - name: init-submodules
+        run: |
+          git submodule update --init --recursive
+      - name: configure
+        run: |
+          GLFW_PREFIX="$(brew --prefix glfw)"
+          export PKG_CONFIG_PATH="${GLFW_PREFIX}/lib/pkgconfig"
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64 \
+            -DCMAKE_EXE_LINKER_FLAGS="-L${GLFW_PREFIX}/lib -framework CoreFoundation"
+      - name: build
+        run: |
+          cmake --build build --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: binary
+          path: build/mmlgui
