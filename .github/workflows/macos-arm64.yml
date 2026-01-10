@@ -14,9 +14,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: install-deps
         run: |
-          for pkg in cmake pkgconf glfw; do
-            brew list --versions "$pkg" >/dev/null || brew install "$pkg"
-          done
+          brew install --quiet cmake pkgconf glfw
       - name: init-submodules
         run: |
           git submodule update --init --recursive
