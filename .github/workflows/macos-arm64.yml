@@ -23,6 +23,7 @@ jobs:
           GLFW_PREFIX="$(brew --prefix glfw)"
           export PKG_CONFIG_PATH="${GLFW_PREFIX}/lib/pkgconfig"
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=arm64 \
+            -DCMAKE_CXX_STANDARD=11 -DCMAKE_CXX_STANDARD_REQUIRED=ON -DCMAKE_CXX_EXTENSIONS=OFF \
             -DCMAKE_EXE_LINKER_FLAGS="-L${GLFW_PREFIX}/lib -framework CoreFoundation"
       - name: build
         run: |
